@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}집값 예측하기{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>캘리포니아 집값 예측</h1>
+    <p>아래 폼에 정보를 입력하여 예상 집값을 확인해보세요.</p>
+</div>
+
+<form action="{{ url_for('predict') }}" method="post" class="prediction-form">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="MedInc">중간 소득 (만 달러)</label>
+            <input type="number" name="MedInc" step="0.1" value="{{ form_data.MedInc or 3.5 }}" required>
+        </div>
+        <div class="form-group">
+            <label for="HouseAge">주택 연령 (년)</label>
+            <input type="number" name="HouseAge" step="1" value="{{ form_data.HouseAge or 25 }}" required>
+        </div>
+        <div class="form-group">
+            <label for="AveRooms">평균 방 개수</label>
+            <input type="number" name="AveRooms" step="0.1" value="{{ form_data.AveRooms or 5.5 }}" required>
+        </div>
+        <div class="form-group">
+            <label for="AveBedrms">평균 침실 수</label>
+            <input type="number" name="AveBedrms" step="0.1" value="{{ form_data.AveBedrms or 1.0 }}" required>
+        </div>
+        <div class="form-group">
+            <label for="Population">인구</label>
+            <input type="number" name="Population" step="10" value="{{ form_data.Population or 1500 }}" required>
+        </div>
+        <div class="form-group">
+            <label for="AveOccup">평균 거주자 수</label>
+            <input type="number" name="AveOccup" step="0.1" value="{{ form_data.AveOccup or 3.0 }}" required>
+        </div>
+        <div class="form-group">
+            <label for="Latitude">위도</label>
+            <input type="number" name="Latitude" step="0.01" value="{{ form_data.Latitude or 34.05 }}" required>
+        </div>
+        <div class="form-group">
+            <label for="Longitude">경도</label>
+            <input type="number" name="Longitude" step="0.01" value="{{ form_data.Longitude or -118.25 }}" required>
+        </div>
+    </div>
+    <button type="submit" class="btn-primary">예측하기</button>
+</form>
+
+{% if prediction %}
+<div class="result">
+    <h2>예상 집값</h2>
+    <p>${{ "{:,}".format(prediction) }}</p>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="error">
+    <h2>오류</h2>
+    <p>{{ error }}</p>
+</div>
+{% endif %}
+
+{% endblock %}

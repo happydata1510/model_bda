@@ -1,0 +1,215 @@
+/* General Body Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    background-color: #f8f9fa;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    flex-grow: 1;
+}
+
+/* Navigation Bar */
+nav {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007bff;
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #555;
+    padding: 0.5rem 1rem;
+    transition: color 0.2s;
+}
+
+nav ul li a:hover {
+    color: #007bff;
+}
+
+/* Main Content */
+main {
+    width: 100%;
+}
+
+/* Hero Section (Homepage) */
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: #007bff;
+    color: white;
+    border-radius: 8px;
+    margin-top: 2rem;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.btn-primary {
+    background-color: #fff;
+    color: #007bff;
+    padding: 0.8rem 1.8rem;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.btn-primary:hover {
+    background-color: #f0f8ff;
+    color: #0056b3;
+}
+
+/* Features Section (Homepage) */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.feature h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #007bff;
+}
+
+/* Page Header (About, Predict) */
+.page-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 1rem;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+}
+
+/* About Page */
+.about-content p, .about-content ul {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.about-content ul {
+    list-style-position: inside;
+}
+
+/* Prediction Form */
+.prediction-form {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.prediction-form .btn-primary {
+    display: block;
+    width: 100%;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.prediction-form .btn-primary:hover {
+    background-color: #0056b3;
+}
+
+/* Result & Error Display */
+.result, .error {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 2rem;
+    border-radius: 8px;
+}
+
+.result {
+    background-color: #e6f7ff;
+    border: 1px solid #b3e0ff;
+}
+
+.result h2 {
+    color: #007bff;
+}
+
+.result p {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #0056b3;
+    margin: 0.5rem 0 0 0;
+}
+
+.error {
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+}
+
+.error h2 {
+    color: #c62828;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background-color: #343a40;
+    color: white;
+}

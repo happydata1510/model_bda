@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - AI 부동산</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('home') }}" class="logo">AI 부동산</a>
+        <ul>
+            <li><a href="{{ url_for('home') }}">홈</a></li>
+            <li><a href="{{ url_for('about') }}">소개</a></li>
+            <li><a href="{{ url_for('predict') }}">집값 예측</a></li>
+        </ul>
+    </nav>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2025 AI 부동산. All rights reserved.</p>
+    </footer>
+</body>
+</html>
